@@ -1,20 +1,21 @@
-/* ===== TŰZ TÉMA – fekete / narancs, élő lánggal (fire.js rajzolja) =====
-   A korábbi, világos téma mentve: assets/style.classic.css */
+/* ===== MIKULÁS TÉMA – esti égbolt, piros / zöld / arany, hóesés (snow.js rajzolja) =====
+   Korábbi témák mentve: assets/style.fire.css (tűz), assets/style.classic.css (világos) */
 :root {
-  --bg: #0a0605;
-  --surface: rgba(22, 13, 9, 0.86);
-  --surface-2: #2a160c;
-  --border: rgba(255, 106, 26, 0.28);
-  --text: #f6e7d8;
-  --muted: #b08a70;
-  --accent: #ff7a1a;
-  --accent-dark: #e0480a;
-  --accent-soft: rgba(255, 122, 26, 0.16);
-  --admin: #ffc857;
-  --admin-soft: rgba(255, 200, 87, 0.1);
-  --error: #ff6b5e;
+  --bg: #0b1a2e;
+  --surface: rgba(255, 255, 255, 0.08);
+  --surface-2: rgba(255, 255, 255, 0.12);
+  --border: rgba(255, 255, 255, 0.22);
+  --text: #f4f8ff;
+  --muted: #a9bdd6;
+  --accent: #e8333f;
+  --accent-dark: #b81d2a;
+  --accent-soft: rgba(232, 51, 63, 0.18);
+  --admin: #ffd166;
+  --admin-soft: rgba(255, 209, 102, 0.1);
+  --green: #2f9e5b;
+  --error: #ff7b7b;
   --radius: 18px;
-  --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 * { box-sizing: border-box; }
@@ -23,8 +24,8 @@ body {
   margin: 0;
   font-family: "Karla", system-ui, -apple-system, sans-serif;
   background:
-    radial-gradient(ellipse 90% 45% at 50% 108%, rgba(255, 90, 10, 0.4), transparent 70%),
-    var(--bg);
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(120, 170, 255, 0.18), transparent 70%),
+    linear-gradient(180deg, #0b1a2e 0%, #12304f 55%, #1b4468 100%);
   background-attachment: fixed;
   color: var(--text);
   min-height: 100vh;
@@ -35,8 +36,8 @@ h1, h2, h3 {
   font-family: "Fraunces", Georgia, serif;
 }
 
-/* ===== LÁNG ===== */
-#fire-canvas {
+/* ===== HÓ ===== */
+#snow-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -45,25 +46,24 @@ h1, h2, h3 {
   pointer-events: none;
 }
 
-/* Alulról felfelé lüktető parázsfény a láng mögött */
+/* Hóréteg az oldal alján */
 body::after {
   content: "";
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 40vh;
+  height: 56px;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 70% 100% at 50% 100%, rgba(255, 120, 20, 0.35), transparent 70%);
-  animation: heat 3.2s ease-in-out infinite alternate;
-}
-
-@keyframes heat {
-  0%   { opacity: 0.55; transform: scaleY(0.9); }
-  35%  { opacity: 1;    transform: scaleY(1.05); }
-  60%  { opacity: 0.7;  transform: scaleY(0.95); }
-  100% { opacity: 0.95; transform: scaleY(1.1); }
+  background:
+    radial-gradient(ellipse 14% 100% at 6% 100%, #fff 60%, transparent 62%),
+    radial-gradient(ellipse 18% 85% at 22% 100%, #eaf3ff 60%, transparent 62%),
+    radial-gradient(ellipse 16% 110% at 41% 100%, #fff 60%, transparent 62%),
+    radial-gradient(ellipse 20% 80% at 60% 100%, #eaf3ff 60%, transparent 62%),
+    radial-gradient(ellipse 15% 100% at 78% 100%, #fff 60%, transparent 62%),
+    radial-gradient(ellipse 18% 90% at 95% 100%, #eaf3ff 60%, transparent 62%);
+  filter: drop-shadow(0 -4px 10px rgba(180, 210, 255, 0.35));
 }
 
 .site-header,
@@ -79,9 +79,8 @@ main {
   align-items: flex-end;
   gap: 1rem;
   padding: 3.4rem 1.5rem 1.8rem;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.7) 0%, rgba(10, 6, 5, 0) 100%);
-  border-bottom: 1px solid rgba(255, 106, 26, 0.18);
-  color: #ffe2c2;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(11, 26, 46, 0) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .site-header h1 {
@@ -89,39 +88,48 @@ main {
   margin: 0;
   font-weight: 700;
   letter-spacing: 0.01em;
-  color: #ffd9a8;
-  animation: flicker 2.4s infinite;
+  color: #fff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.45), 0 2px 0 rgba(184, 29, 42, 0.8);
 }
 
-@keyframes flicker {
-  0%, 100% { text-shadow: 0 0 6px #ff9a2e, 0 0 18px #ff6a1a, 0 0 36px #d93a05; }
-  8%       { text-shadow: 0 0 4px #ff9a2e, 0 0 12px #ff6a1a, 0 0 26px #d93a05; }
-  15%      { text-shadow: 0 0 8px #ffb347, 0 0 22px #ff7a1a, 0 0 44px #e0480a; }
-  32%      { text-shadow: 0 0 5px #ff9a2e, 0 0 15px #ff6a1a, 0 0 30px #d93a05; }
-  47%      { text-shadow: 0 0 9px #ffc266, 0 0 24px #ff7a1a, 0 0 48px #e0480a; }
-  63%      { text-shadow: 0 0 5px #ff9a2e, 0 0 14px #ff6a1a, 0 0 28px #d93a05; }
-  81%      { text-shadow: 0 0 7px #ffb347, 0 0 20px #ff7a1a, 0 0 40px #e0480a; }
+/* Mikulás a cím előtt, bojtos sapkaként lengő hangulatban */
+.site-header h1::before {
+  content: "🎅";
+  display: inline-block;
+  margin-right: 0.45rem;
+  transform-origin: 50% 90%;
+  animation: nod 3.5s ease-in-out infinite;
+}
+
+.site-header h1::after {
+  content: "🎄";
+  margin-left: 0.45rem;
+}
+
+@keyframes nod {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(6deg); }
 }
 
 #admin-toggle-btn {
-  background: rgba(20, 10, 5, 0.7);
-  color: #ffd9a8;
-  border: 1px solid var(--border);
+  background: rgba(184, 29, 42, 0.85);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
   font-weight: 600;
   border-radius: 999px;
   padding: 0.55rem 1.2rem;
 }
 
 #admin-toggle-btn:hover {
-  background: rgba(255, 122, 26, 0.18);
+  background: var(--accent);
   color: #fff;
-  box-shadow: 0 0 16px rgba(255, 106, 26, 0.5);
+  box-shadow: 0 0 16px rgba(232, 51, 63, 0.55);
 }
 
 main {
   max-width: 640px;
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: 2.5rem 1.25rem 6rem;
 }
 
 /* ===== ADMIN PANEL ===== */
@@ -132,7 +140,7 @@ main {
   padding: 1.25rem 1.5rem;
   margin-bottom: 1.5rem;
   box-shadow: var(--shadow);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
 }
 
 .login-form {
@@ -154,15 +162,16 @@ main {
   gap: 0.85rem;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: var(--radius);
   padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: var(--shadow), 0 0 28px rgba(255, 106, 26, 0.12);
-  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
 }
 
 input, textarea {
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(5, 15, 30, 0.45);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -178,8 +187,8 @@ input::placeholder, textarea::placeholder {
 
 input:focus, textarea:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 18px rgba(255, 106, 26, 0.35);
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18), 0 0 16px rgba(160, 200, 255, 0.35);
 }
 
 textarea { min-height: 110px; resize: vertical; }
@@ -191,20 +200,20 @@ textarea { min-height: 110px; resize: vertical; }
 }
 
 .form-actions button[type="submit"] {
-  background: linear-gradient(135deg, #ffb02e, #ff5a0a 55%, #d93a05);
-  color: #1c0b04;
+  background: linear-gradient(135deg, #f0525c, #e8333f 50%, #b81d2a);
+  color: #fff;
   border: none;
   font-weight: 700;
   padding: 0.65rem 1.5rem;
   border-radius: 999px;
-  box-shadow: 0 0 18px rgba(255, 106, 26, 0.5);
+  box-shadow: 0 4px 16px rgba(232, 51, 63, 0.45);
 }
 
 .form-actions button[type="submit"]:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);
-  box-shadow: 0 0 28px rgba(255, 140, 30, 0.75);
-  color: #1c0b04;
+  color: #fff;
+  box-shadow: 0 6px 22px rgba(232, 51, 63, 0.65);
 }
 
 #refresh-btn {
@@ -219,19 +228,25 @@ textarea { min-height: 110px; resize: vertical; }
 }
 
 .message-card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-left: 4px solid var(--green);
   border-radius: var(--radius);
   padding: 1.3rem 1.4rem;
   box-shadow: var(--shadow);
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.message-card:nth-child(even) {
+  border-left-color: var(--accent);
 }
 
 .message-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 140, 40, 0.6);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 26px rgba(255, 106, 26, 0.35);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
 }
 
 .message-card.closed {
@@ -249,7 +264,7 @@ textarea { min-height: 110px; resize: vertical; }
 
 .message-author {
   font-weight: 700;
-  color: #ffd9a8;
+  color: #fff;
 }
 
 .message-text {
@@ -259,7 +274,7 @@ textarea { min-height: 110px; resize: vertical; }
   overflow-wrap: anywhere;
 }
 
-/* Admin válasz – arany parázs */
+/* Admin válasz – arany, mint egy karácsonyfadísz */
 .reply {
   margin-top: 0.9rem;
   padding: 0.8rem 1.1rem;
@@ -273,7 +288,8 @@ textarea { min-height: 110px; resize: vertical; }
 }
 
 .message-card.admin-post {
-  border-color: rgba(255, 200, 87, 0.45);
+  border-color: rgba(255, 209, 102, 0.5);
+  border-left-color: var(--admin);
 }
 
 .message-card.admin-post .message-author {
@@ -289,7 +305,7 @@ textarea { min-height: 110px; resize: vertical; }
   border-radius: 10px;
   overflow: hidden;
   background: #000;
-  box-shadow: 0 0 22px rgba(255, 106, 26, 0.3);
+  box-shadow: 0 0 22px rgba(160, 200, 255, 0.25);
 }
 
 .video-embed iframe,
@@ -373,9 +389,9 @@ button {
 }
 
 button:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: #ffb066;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
 }
 
 #loading-text {
@@ -386,8 +402,7 @@ button:hover {
 .error { color: var(--error); font-size: 0.85rem; margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header h1,
-  body::after {
+  .site-header h1::before {
     animation: none;
   }
 }

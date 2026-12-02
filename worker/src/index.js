@@ -170,7 +170,7 @@ function sanitizeAuthor(author) {
 }
 
 async function handleGetMessages(env) {
-  const messages = await listMessages(env, "open");
+  const messages = await listMessages(env, "open", { includeComments: true });
   return json(messages, 200, env);
 }
 
@@ -243,7 +243,7 @@ async function handleAdminMessages(request, env) {
   if (!(await requireAdmin(request, env))) {
     return json({ error: "Nincs jogosultság." }, 401, env);
   }
-  const messages = await listMessages(env, "all");
+  const messages = await listMessages(env, "all", { includeComments: true, includeIp: true });
   return json(messages, 200, env);
 }
 
